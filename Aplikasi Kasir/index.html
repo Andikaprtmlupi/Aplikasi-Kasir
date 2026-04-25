@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kasir</title>
+    <link rel="stylesheet" href="style.css">x
+</head>
+<body>
+    <div class="container">
+        <h1> Aplikasi Kasir</h1>
+        
+        <!-- Input Barang -->
+        <div class="input-box">
+            <h3>Tambah Barang</h3>
+            <form id="itemForm">
+                <input type="text" id="namaBarang" placeholder="Nama Barang" required>
+                <input type="number" id="harga" min="0" placeholder="Harga (Rp)" required>
+                <input type="number" id="jumlah" min="1" value="1" placeholder="Jumlah" required>
+                <button type="submit">Tambah</button>
+            </form>
+        </div>
+
+        <!-- Daftar Belanja -->
+        <div class="cart-box">
+            <h3>Daftar Belanja</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Nama Barang</th>
+                        <th>Harga</th>
+                        <th>Jumlah</th>
+                        <th>Subtotal</th>
+                        <th>Hapus</th>
+                    </tr>
+                </thead>
+                <tbody id="cartBody">
+                    <tr class="empty">
+                        <td colspan="6">Keranjang kosong</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Total & Pembayaran -->
+        <div class="payment-box">
+            <div class="total-section">
+                <div class="total-item">
+                    <span>Total Belanja:</span>
+                    <strong id="totalBelanja">Rp 0</strong>
+                </div>
+            </div>
+            
+            <div class="payment-section">
+                <h3>Pembayaran</h3>
+                <input type="number" id="bayar" min="0" placeholder="Jumlah Uang (Rp)">
+                <button onclick="prosesPembayaran()">Bayar</button>
+            </div>
+
+            <div class="change-section" id="changeSection" style="display: none;">
+                <div class="change-item">
+                    <span>Uang Dibayar:</span>
+                    <strong id="uangBayar">Rp 0</strong>
+                </div>
+                <div class="change-item">
+                    <span>Kembalian:</span>
+                    <strong id="kembalian">Rp 0</strong>
+                </div>
+                <button class="btn-reset" onclick="resetKasir()">Transaksi Baru</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
